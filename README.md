@@ -1,5 +1,4 @@
 # v4Guard Account Shield Plugin
-![v4Guard VPN/Proxy Protection minimalist background](https://cdn.v4guard.io/Header.png)
 
 ## 🍿 v4Guard Account Shield?
 This plugin is intended to connect your authentication servers (or AuthLobbies) with v4Guard. It only helps to detect when a user completes a login or registration to verify the user's connection.
