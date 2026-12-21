@@ -188,6 +188,7 @@ public class ShieldVelocity implements UniversalPlugin {
         }
 
         this.connectedCounterService = connectedCounterService;
+        this.logger.info("(Velocity) Registered connected counter service: {}", connectedCounterService.getClass().getName());
     }
 
     @Override
