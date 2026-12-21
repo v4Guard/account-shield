@@ -33,6 +33,7 @@ import io.v4guard.shield.velocity.service.VelocityConnectedCounterService;
 import org.slf4j.Logger;
 
 import java.util.List;
+import java.util.Objects;
 
 
 @Plugin(
@@ -53,6 +54,7 @@ public class ShieldVelocity implements UniversalPlugin {
 
     private AuthenticationHook activeHook;
     private ShieldCommon shieldCommon;
+    private ConnectedCounterService defaultConnectedCounterService;
     private ConnectedCounterService connectedCounterService;
     private final ProxyServer proxyServer;
     private PluginMessenger messenger;
@@ -103,8 +105,10 @@ public class ShieldVelocity implements UniversalPlugin {
                     this.connectedCounterService = new VelocityConnectedCounterService(proxyServer);
                 }
 
-                this.getServer().getEventManager().register(this, new AccountLimitJoinListener(this, connectedCounterService));
+                this.defaultConnectedCounterService = this.connectedCounterService;
             }
+
+            this.getServer().getEventManager().register(this, new AccountLimitJoinListener(this));
 
             this.checkForHooks();
         } catch (Exception e) {
@@ -178,6 +182,11 @@ public class ShieldVelocity implements UniversalPlugin {
 
     @Override
     public void setRegisteredConnectedCounterService(ConnectedCounterService connectedCounterService) {
+        if (connectedCounterService == null) {
+            this.connectedCounterService = this.defaultConnectedCounterService;
+            return;
+        }
+
         this.connectedCounterService = connectedCounterService;
     }
 
